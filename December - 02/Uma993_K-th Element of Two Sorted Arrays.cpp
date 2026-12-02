@@ -6,14 +6,29 @@ class Solution{
     public:
     int kthElement(vector<int> a,vector<int> b, int k){
         vector<int> merged;
-        for(int i=0;i<a.size();i++){
-            merged.push_back(a[i]);
-        }
-        for(int i=0;i<b.size();i++){
-            merged.push_back(b[i]);
-        }
+        int i=0,j=0;
+        while(i<a.size()||j<b.size()){
+            if(i==a.size()){
+                merged.push_back(b[j]);
+                j++;
+                continue;
+            }
+            
+            else if(j==b.size()){
+                merged.push_back(a[i]);
+                i++;
+                continue;
+            }
 
-        sort(merged.begin(),merged.end());
+            if(a[i]<=b[j]){
+                merged.push_back(a[i]);
+                i++;
+            }
+            else{
+                merged.push_back(b[j]);
+                j++;
+            }
+        }
         return merged[k-1];
     }
 };
